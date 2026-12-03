@@ -3,7 +3,16 @@ from dataclasses import dataclass
 from bakery import assert_equal
 import random
 import matplotlib.pyplot as plt
+set_website_title("Baseball Game")
 
+set_site_information(
+    author="Student Developer",
+    description="A baseball game featuring Quick Play, Home Run Derby, "
+                "and player statistics.",
+    sources="Drafter documentation and Matplotlib documentation.",
+    planning="Baseball game project planning and design.",
+    links=["https://github.com/kjjohn-cpu/baseball_game"]
+)
 
 # ADVANCED TECHNIQUES USED
 # - Dataclasses organize each player's statistics and the full application state.
