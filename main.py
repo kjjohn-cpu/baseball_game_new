@@ -1,4 +1,4 @@
-from drafter import *
+     from drafter import *
 from dataclasses import dataclass
 from bakery import assert_equal
 import random
@@ -328,7 +328,56 @@ def index(state: State) -> Page:
         Text("Welcome to the baseball game!"),
         Button("QUICK PLAY", "quick_play"),
         Button("HOME RUN DERBY", "derby_menu"),
-        Button("STATS", "stats")
+        Button("STATS", "stats"),
+        Button("SITE INFORMATION", "site_information")
+    ])
+
+
+@route
+def site_information(state: State) -> Page:
+    """Explain the website, its game modes, and how to play.
+
+    Args:
+        state: Current application state passed between Drafter routes.
+
+    Returns:
+        A Page describing the baseball game's purpose and features.
+    """
+    return Page(state, [
+        Header("SITE INFORMATION"),
+        Text("ABOUT THE GAME"),
+        Text(
+            "This website is a baseball game where you can play Quick Play "
+            "or compete in a Home Run Derby. It also tracks batting "
+            "statistics for the players in the Quick Play lineup."
+        ),
+        Text("HOW TO PLAY - QUICK PLAY"),
+        Text(
+            "Choose a difficulty and a game length of 3, 6, or 9 innings. "
+            "During the game, select SWING when HOME is batting and PITCH "
+            "when AWAY is batting. The computer randomly determines the "
+            "result of each pitch or swing. Three outs end a half-inning."
+        ),
+        Text("HOW TO PLAY - HOME RUN DERBY"),
+        Text(
+            "Choose a competition with 2, 4, or 8 players and select a "
+            "difficulty. Each player gets 10 swings. The player with the "
+            "most home runs at the end wins."
+        ),
+        Text("GAME FEATURES"),
+        Text(
+            "Quick Play includes a scoreboard, base display, batting order, "
+            "difficulty settings, and inning selection. The Stats page "
+            "shows each lineup player's singles, doubles, triples, home "
+            "runs, and total hits in a chart."
+        ),
+        Text("NAVIGATION"),
+        Text(
+            "Use the MAIN MENU buttons on the game pages to return to the "
+            "main menu. During an active Quick Play game, use the HOME "
+            "button to leave the game early."
+        ),
+        Button("MAIN MENU", "index")
     ])
 
 
@@ -563,8 +612,33 @@ def game_page(state: State) -> Page:
     else:
         button_text = "PITCH!" if state.half_inning == "Top" else "SWING!"
         page_content.append(Button(button_text, "swing"))
+        page_content.append(Button("HOME", "leave_game"))
 
     return Page(state, page_content)
+
+
+@route
+def leave_game(state: State) -> Page:
+    """End the current Quick Play game early and return to the main menu.
+
+    Args:
+        state: Current application state to update before leaving Quick Play.
+
+    Returns:
+        The main menu Page. Starting another game resets the game state.
+    """
+    state.game_over = True
+    state.last_result = "Quick Play was ended early."
+    state.outs = 0
+    state.balls = 0
+    state.strikes = 0
+    state.first_base = False
+    state.second_base = False
+    state.third_base = False
+
+    return index(state)
+
+
 # -------------------------
 # QUICK PLAY SWING
 # -------------------------
