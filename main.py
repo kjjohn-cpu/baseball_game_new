@@ -1136,7 +1136,17 @@ def run_unit_tests() -> None:
 # fix the logic before submitting or deploying the project.
 run_unit_tests()
 
+# -------------------------
+# SITE INFORMATION
+# -------------------------
 
+set_site_information(
+    author="Your Name",
+    description="A baseball game website featuring Quick Play, Home Run Derby, and player statistics.",
+    sources="Drafter documentation and Matplotlib documentation.",
+    planning="Designed and developed as a Python baseball game project.",
+    links=["https://github.com/kjjohn-cpu/baseball_game"]
+)
 # -------------------------
 # START SERVER
 # -------------------------
