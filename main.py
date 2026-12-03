@@ -328,7 +328,49 @@ def index(state: State) -> Page:
         Text("Welcome to the baseball game!"),
         Button("QUICK PLAY", "quick_play"),
         Button("HOME RUN DERBY", "derby_menu"),
-        Button("STATS", "stats")
+        Button("STATS", "stats"),
+        Button("ABOUT", "about")
+    ])
+
+
+@route
+def about(state: State) -> Page:
+    """Display information about the baseball game and how to play.
+
+    Args:
+        state: Current application state passed between Drafter routes.
+
+    Returns:
+        A Page explaining the website's purpose, game modes, and features.
+    """
+    return Page(state, [
+        Header("ABOUT THE BASEBALL GAME"),
+        Text("Welcome to the Baseball Game!"),
+        Text(
+            "This website is a single-player baseball game where you can "
+            "play a full game against the computer or compete in a Home Run Derby."
+        ),
+        Header("QUICK PLAY"),
+        Text(
+            "In Quick Play, choose Easy, Medium, or Hard difficulty and "
+            "select a game length of 3, 6, or 9 innings. You take turns "
+            "batting against the computer. Use the SWING button when HOME "
+            "is batting and the PITCH button when AWAY is batting. The game "
+            "tracks balls, strikes, outs, base runners, and the score."
+        ),
+        Header("HOME RUN DERBY"),
+        Text(
+            "In Home Run Derby, choose 2, 4, or 8 players and select a "
+            "difficulty. Each player gets 10 swings. The player with the "
+            "most home runs wins."
+        ),
+        Header("PLAYER STATS"),
+        Text(
+            "The Stats page displays Quick Play batting statistics for the "
+            "players in the lineup, including singles, doubles, triples, "
+            "home runs, and total hits."
+        ),
+        Button("MAIN MENU", "index")
     ])
 
 
